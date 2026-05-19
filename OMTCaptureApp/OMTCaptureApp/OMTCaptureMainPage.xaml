@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OMTCaptureApp.OMTCaptureMainPage"
+             Title="OMT Capture">
+
+    <Grid RowDefinitions="*, Auto, Auto, Auto" Padding="20" RowSpacing="15">
+        
+        <!-- Camera Preview -->
+        <Border Grid.Row="0" 
+                StrokeShape="RoundRectangle 15" 
+                Stroke="#CCCCCC" 
+                BackgroundColor="#F5F5F5"
+                HorizontalOptions="Fill" 
+                VerticalOptions="Fill">
+            <Grid x:Name="CameraContainer" 
+                  BackgroundColor="Black"
+                  HorizontalOptions="Fill" 
+                  VerticalOptions="Fill">
+                <Label Text="Vista previa de cámara" 
+                       TextColor="White" 
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center"
+                       FontSize="18"/>
+            </Grid>
+        </Border>
+
+        <!-- IP Input -->
+        <Grid Grid.Row="1" ColumnDefinitions="Auto, *" ColumnSpacing="10">
+            <Label Grid.Column="0" 
+                   Text="IP del PC:" 
+                   VerticalOptions="Center"
+                   FontSize="16"
+                   TextColor="#333333"/>
+            <Entry Grid.Column="1" 
+                   x:Name="IpEntry" 
+                   Placeholder="192.168.1.100" 
+                   Keyboard="Numeric"
+                   FontSize="16"/>
+        </Grid>
+
+        <!-- Status Label -->
+        <Label Grid.Row="2" 
+               x:Name="StatusLabel" 
+               Text="Cámara lista - Ingresa IP del PC" 
+               FontSize="14"
+               TextColor="#666666"
+               HorizontalOptions="Center"/>
+
+        <!-- Control Buttons -->
+        <Grid Grid.Row="3" ColumnDefinitions="*, *" ColumnSpacing="15">
+            <Button Grid.Column="0"
+                    x:Name="StartStopButton"
+                    Text="Iniciar OMT" 
+                    Clicked="OnStartStopClicked"
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    FontSize="16"
+                    HeightRequest="50"
+                    CornerRadius="10"/>
+            
+            <Button Grid.Column="1"
+                    Text="Configuración" 
+                    Clicked="OnSettingsClicked"
+                    BackgroundColor="#007ACC"
+                    TextColor="White"
+                    FontSize="16"
+                    HeightRequest="50"
+                    CornerRadius="10"/>
+        </Grid>
+    </Grid>
+</ContentPage>
